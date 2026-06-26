@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IA de Bolso</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="IA de Bolso — consultor financeiro pessoal">
 <style>
 /* ══════════════════ TOKENS ══════════════════ */
 :root{
@@ -18,7 +19,7 @@
   --radius:2px;
   --nav-h:56px;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
+*, ::before, ::after{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;overflow:hidden;}
 body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;}
 body::before{content:'';position:fixed;inset:0;
@@ -27,7 +28,7 @@ body::before{content:'';position:fixed;inset:0;
   background-size:28px 28px;pointer-events:none;z-index:0;}
 
 /* ══════════════════ BOTTOM NAV ══════════════════ */
-.bottom-nav{
+nav.bottom-nav{
   position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);
   background:var(--surface);border-top:1px solid var(--border);
   display:flex;z-index:100;
@@ -54,22 +55,36 @@ body::before{content:'';position:fixed;inset:0;
 .page-inner{max-width:680px;margin:0 auto;padding:20px 14px 32px;position:relative;z-index:1;}
 
 /* ══════════════════ TYPOGRAPHY ══════════════════ */
-.page-header{padding:24px 0 20px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.page-header, header.page-header{padding:24px 0 20px;border-bottom:1px solid var(--border);margin-bottom:20px;}
 .badge{display:inline-block;font-size:9px;letter-spacing:4px;color:var(--green);
   border:1px solid var(--green);padding:3px 12px;margin-bottom:12px;text-transform:uppercase;}
-.page-title{font-family:'Syne',sans-serif;font-size:clamp(22px,6vw,34px);font-weight:800;letter-spacing:-1px;}
-.page-title span{color:var(--green);}
-.page-sub{margin-top:6px;color:var(--text-dim);font-size:11px;letter-spacing:1px;}
+h1.page-title, .page-title{font-family:'Syne',sans-serif;font-size:clamp(22px,6vw,34px);font-weight:800;letter-spacing:-1px;}
+h1.page-title span, .page-title span{color:var(--green);}
+p.page-sub, .page-sub{margin-top:6px;color:var(--text-dim);font-size:11px;letter-spacing:1px;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .blink{animation:blink 1.2s step-end infinite;}
 
-.sec{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--text-dim);margin:22px 0 10px;display:flex;align-items:center;gap:8px;}
-.sec::after{content:'';flex:1;height:1px;background:var(--border);}
-.sec.blue{color:var(--blue);}
-.sec.yellow{color:var(--yellow);}
-.sec.purple{color:var(--purple);}
-.sec.red{color:var(--red);}
+h2.sec, .sec{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text-dim);margin:22px 0 10px;display:flex;align-items:center;gap:8px;font-weight:700;}
+h2.sec::after, .sec::after{content:'';flex:1;height:1px;background:var(--border);}
+h2.sec.blue, .sec.blue{color:var(--blue);}
+h2.sec.yellow, .sec.yellow{color:var(--yellow);}
+h2.sec.purple, .sec.purple{color:var(--purple);}
+h2.sec.red, .sec.red{color:var(--red);}
+
+/* ══════════════════ TEMAS QUINZENAL ══════════════════ */
+/* Herança temática: controla cor dos filhos a partir da página/seção mãe */
+.theme-q1 h2.sec, .theme-q1 .sec { color: var(--blue); }
+.theme-q1 h2.sec::after, .theme-q1 .sec::after { background: var(--blue-muted); }
+.theme-q1 .btn-green { background: var(--blue); }
+.theme-q1 .lib-box { border-color: var(--blue); background: linear-gradient(135deg,#04101e,#071622); }
+.theme-q1 .lib-val { color: var(--blue); }
+
+.theme-q2 h2.sec, .theme-q2 .sec { color: var(--yellow); }
+.theme-q2 h2.sec::after, .theme-q2 .sec::after { background: var(--yellow-muted); }
+.theme-q2 .btn-green { background: var(--yellow); color: #000; }
+.theme-q2 .lib-box { border-color: var(--yellow); background: linear-gradient(135deg,#1a1000,#2a1e00); }
+.theme-q2 .lib-val { color: var(--yellow); }
 
 /* ══════════════════ CARDS ══════════════════ */
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;}
@@ -85,6 +100,10 @@ body::before{content:'';position:fixed;inset:0;
 .inp{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   color:var(--text);font-family:'DM Mono',monospace;font-size:14px;padding:9px 12px;outline:none;transition:border-color .2s;}
 .inp:focus{border-color:var(--green);}
+/* Remove spinners dos inputs numéricos em todos os browsers */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+input[type=number]{-moz-appearance:textfield;appearance:textfield;}
 .hint{font-size:9px;color:var(--text-faint);margin-top:3px;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 
@@ -319,6 +338,23 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 .free-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:11px;}
 .free-row:last-child{border-bottom:none;}
 
+/* ══════════════════ TOGGLE MODO ══════════════════ */
+.mode-toggle{
+  display:flex;align-items:center;gap:8px;margin-top:10px;
+}
+.mode-toggle-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);}
+.toggle-wrap{
+  display:flex;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.toggle-opt{
+  padding:5px 12px;font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:1px;border:none;background:transparent;
+  color:var(--text-dim);cursor:pointer;transition:all .2s;
+}
+.toggle-opt.active-m{background:var(--green-muted);color:var(--green);}
+.toggle-opt.active-q{background:var(--blue-muted);color:var(--blue);}
+
 /* ══════════════════ PRINT ══════════════════ */
 @media print{
   body{background:#fff!important;color:#000!important;overflow:visible!important;}
@@ -338,38 +374,45 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 ══════════════════════════════════════════ -->
 <div class="page active" id="page-home">
 <div class="page-inner">
-  <div class="page-header">
-    <div class="badge">v5.0 — Junho 2026</div>
-    <div class="page-title">IA DE <span>BOLSO</span></div>
-    <div class="page-sub">consultor financeiro pessoal <span class="blink">_</span></div>
-  </div>
+  <header class="page-header">
+    <span class="badge">v5.0 — Junho 2026</span>
+    <h1 class="page-title">IA DE <span>BOLSO</span></h1>
+    <p class="page-sub">consultor financeiro pessoal <span class="blink">_</span></p>
+    <nav class="mode-toggle" aria-label="Seletor de modo de exibição">
+      <span class="mode-toggle-label">modo:</span>
+      <div class="toggle-wrap">
+        <button class="toggle-opt active-m" id="toggle-mensal" onclick="setMode('mensal')">📅 Mensal</button>
+        <button class="toggle-opt" id="toggle-quinzenal" onclick="setMode('quinzenal')">💙 Quinzenal</button>
+      </div>
+    </nav>
+  </header>
 
-  <div class="sec">visão geral do mês</div>
-  <div class="card-grid">
+  <h2 class="sec">visão geral do mês</h2>
+  <section class="card-grid" aria-label="Estatísticas financeiras">
     <div class="stat-card"><div class="stat-lbl">💰 Salário Total</div><div class="stat-val" id="dash-sal" style="color:var(--green)">—</div></div>
     <div class="stat-card"><div class="stat-lbl">📤 Total Gastos</div><div class="stat-val" id="dash-gasto" style="color:var(--red)">—</div></div>
     <div class="stat-card"><div class="stat-lbl">💚 Saldo Mensal</div><div class="stat-val" id="dash-saldo">—</div></div>
     <div class="stat-card"><div class="stat-lbl">🎯 Liberdade</div><div class="stat-val" id="dash-lib" style="color:var(--yellow)">—</div></div>
-  </div>
+  </section>
 
-  <div class="sec">contas do mês</div>
+  <h2 class="sec">contas do mês</h2>
   <div id="dash-bills-summary" class="bills-summary">
     <div class="bs-card"><div class="bs-lbl">✅ Pagas</div><div class="bs-val" id="dash-paid" style="color:var(--green)">0</div></div>
     <div class="bs-card"><div class="bs-lbl">⏳ Pendentes</div><div class="bs-val" id="dash-pending" style="color:var(--yellow)">0</div></div>
     <div class="bs-card"><div class="bs-lbl">💸 A Pagar</div><div class="bs-val" id="dash-topay" style="color:var(--red)">—</div></div>
   </div>
 
-  <div class="sec">progresso das dívidas</div>
+  <h2 class="sec">progresso das dívidas</h2>
   <div id="dash-debts"></div>
 
-  <div class="sec">próximas libertações</div>
+  <h2 class="sec">próximas libertações</h2>
   <div class="card" id="dash-free"></div>
 
-  <div class="sec">investimentos — fiis</div>
-  <div class="card-grid">
+  <h2 class="sec">investimentos — fiis</h2>
+  <section class="card-grid" aria-label="Resumo de investimentos">
     <div class="stat-card"><div class="stat-lbl">📈 Patrimônio</div><div class="stat-val" id="dash-fii-pat" style="color:var(--green)">—</div></div>
     <div class="stat-card"><div class="stat-lbl">💰 Dividendo/mês</div><div class="stat-val" id="dash-fii-div" style="color:var(--green)">—</div></div>
-  </div>
+  </section>
 </div>
 </div>
 
@@ -378,12 +421,12 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 ══════════════════════════════════════════ -->
 <div class="page" id="page-budget">
 <div class="page-inner">
-  <div class="page-header">
-    <div class="page-title">ORÇA<span>MENTO</span></div>
-    <div class="page-sub">mensal e quinzenal</div>
-  </div>
+  <header class="page-header">
+    <h1 class="page-title">ORÇA<span>MENTO</span></h1>
+    <p class="page-sub" id="budget-sub">mensal e quinzenal</p>
+  </header>
 
-  <div class="budget-tabs">
+  <div class="budget-tabs" id="budget-tabs">
     <button class="btab bm" id="btab-m"  onclick="setBudgetTab('m')">📅 Mensal</button>
     <button class="btab" id="btab-q1" onclick="setBudgetTab('q1')">💙 1ª Quin.</button>
     <button class="btab" id="btab-q2" onclick="setBudgetTab('q2')">💛 2ª Quin.</button>
@@ -391,18 +434,18 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 
   <!-- MENSAL -->
   <div id="bsec-m">
-    <div class="sec">salário</div>
-    <div class="card row2" style="gap:10px;display:grid;grid-template-columns:1fr 1fr;">
-      <div class="field" style="margin:0"><label>1ª Parcela (R$)</label><input class="inp" type="number" id="m-sal1" value="0" step="0.01" oninput="save();updateDash();"></div>
-      <div class="field" style="margin:0"><label>2ª Parcela (R$)</label><input class="inp" type="number" id="m-sal2" value="0" step="0.01" oninput="save();updateDash();"></div>
+    <h2 class="sec">salário</h2>
+    <div class="row2">
+      <div class="field" id="m-sal1-wrap" style="margin:0"><label for="m-sal1" id="m-sal1-lbl">1ª Parcela (R$)</label><input class="inp" type="text" inputmode="decimal" id="m-sal1" value="0" step="0.01" oninput="save();debouncedUpdateDash();"></div>
+      <div class="field" id="m-sal2-wrap" style="margin:0"><label for="m-sal2">2ª Parcela (R$)</label><input class="inp" type="text" inputmode="decimal" id="m-sal2" value="0" step="0.01" oninput="save();debouncedUpdateDash();"></div>
     </div>
-    <div class="sec">dívidas</div>
+    <h2 class="sec">dívidas</h2>
     <div id="m-debts-list"></div>
     <button class="btn-add" onclick="addDebt('m')">+ dívida</button>
-    <div class="sec" style="margin-top:16px;">despesas fixas</div>
+    <h2 class="sec" style="margin-top:16px;">despesas fixas</h2>
     <div id="m-fixed-list"></div>
     <button class="btn-add" onclick="addFixed('m')">+ despesa fixa</button>
-    <div class="sec" style="margin-top:16px;">gastos variáveis</div>
+    <h2 class="sec" style="margin-top:16px;">gastos variáveis</h2>
     <div id="m-var-list"></div>
     <button class="btn-add" onclick="addVar('m')">+ gasto variável</button>
     <button class="btn btn-green" onclick="calcBudget('m')" style="margin-top:16px;">→ ANALISAR MÊS</button>
@@ -413,30 +456,30 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
         <div style="margin-top:10px;"><div class="prog-wrap"><div class="prog-fill" id="m-pbar" style="background:var(--red)"></div></div>
         <div class="pct-txt"><span>% comprometido</span><span id="m-pct"></span></div></div>
       </div>
-      <div class="sec">orçamento de liberdade</div>
+      <h2 class="sec">orçamento de liberdade</h2>
       <div class="lib-box"><span class="lib-val" id="m-lib"></span><div class="lib-lbl">pode gastar sem culpa</div><div class="lib-sub" id="m-lib-sub"></div></div>
-      <div class="sec" style="margin-top:16px;">distribuição</div>
+      <h2 class="sec" style="margin-top:16px;">distribuição</h2>
       <div class="dist-grid" id="m-dist"></div>
-      <div class="sec" style="margin-top:16px;">recomendações</div>
+      <h2 class="sec" style="margin-top:16px;">recomendações</h2>
       <div id="m-recs"></div>
       <button class="btn btn-outline" onclick="exportPDF()" style="margin-top:8px;">⬇ EXPORTAR PDF</button>
     </div>
   </div>
 
   <!-- Q1 -->
-  <div id="bsec-q1" style="display:none;">
-    <div class="sec blue">💙 salário 1ª quinzena</div>
-    <div class="card"><div class="field" style="margin:0"><label>Valor líquido (R$)</label><input class="inp" type="number" id="q1-sal" value="0" step="0.01" oninput="save();"></div></div>
-    <div class="sec blue">dívidas</div>
+  <div id="bsec-q1" class="theme-q1" style="display:none;">
+    <h2 class="sec">💙 salário 1ª quinzena</h2>
+    <div class="card"><div class="field" style="margin:0"><label for="q1-sal">Valor líquido (R$)</label><input class="inp" type="text" inputmode="decimal" id="q1-sal" value="0" step="0.01" oninput="save();"></div></div>
+    <h2 class="sec">dívidas</h2>
     <div id="q1-debts-list"></div>
     <button class="btn-add" onclick="addDebt('q1')">+ dívida</button>
-    <div class="sec blue" style="margin-top:16px;">despesas fixas</div>
+    <h2 class="sec" style="margin-top:16px;">despesas fixas</h2>
     <div id="q1-fixed-list"></div>
     <button class="btn-add" onclick="addFixed('q1')">+ despesa fixa</button>
-    <div class="sec blue" style="margin-top:16px;">gastos variáveis</div>
+    <h2 class="sec" style="margin-top:16px;">gastos variáveis</h2>
     <div id="q1-var-list"></div>
     <button class="btn-add" onclick="addVar('q1')">+ gasto variável</button>
-    <button class="btn btn-green" onclick="calcBudget('q1')" style="margin-top:16px;background:var(--blue);color:#000;">→ ANALISAR 1ª QUINZENA</button>
+    <button class="btn btn-green" onclick="calcBudget('q1')" style="margin-top:16px;">→ ANALISAR 1ª QUINZENA</button>
     <div id="res-q1" style="display:none;">
       <hr>
       <div id="q1-status"></div>
@@ -444,29 +487,29 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
         <div style="margin-top:10px;"><div class="prog-wrap"><div class="prog-fill" id="q1-pbar" style="background:var(--blue)"></div></div>
         <div class="pct-txt"><span>% comprometido</span><span id="q1-pct"></span></div></div>
       </div>
-      <div class="sec blue">sobra</div>
-      <div class="lib-box" style="border-color:var(--blue);background:linear-gradient(135deg,#04101e,#071622);">
-        <span class="lib-val" style="color:var(--blue)" id="q1-lib"></span><div class="lib-lbl">sobrando após 1ª quinzena</div><div class="lib-sub" id="q1-lib-sub"></div>
+      <h2 class="sec">sobra</h2>
+      <div class="lib-box">
+        <span class="lib-val" id="q1-lib"></span><div class="lib-lbl">sobrando após 1ª quinzena</div><div class="lib-sub" id="q1-lib-sub"></div>
       </div>
-      <div class="sec blue" style="margin-top:16px;">progresso dívidas</div>
+      <h2 class="sec" style="margin-top:16px;">progresso dívidas</h2>
       <div id="q1-debts-prog"></div>
     </div>
   </div>
 
   <!-- Q2 -->
-  <div id="bsec-q2" style="display:none;">
-    <div class="sec yellow">💛 salário 2ª quinzena</div>
-    <div class="card"><div class="field" style="margin:0"><label>Valor líquido (R$)</label><input class="inp" type="number" id="q2-sal" value="0" step="0.01" oninput="save();"></div></div>
-    <div class="sec yellow">dívidas</div>
+  <div id="bsec-q2" class="theme-q2" style="display:none;">
+    <h2 class="sec">💛 salário 2ª quinzena</h2>
+    <div class="card"><div class="field" style="margin:0"><label for="q2-sal">Valor líquido (R$)</label><input class="inp" type="text" inputmode="decimal" id="q2-sal" value="0" step="0.01" oninput="save();"></div></div>
+    <h2 class="sec">dívidas</h2>
     <div id="q2-debts-list"></div>
     <button class="btn-add" onclick="addDebt('q2')">+ dívida</button>
-    <div class="sec yellow" style="margin-top:16px;">despesas fixas</div>
+    <h2 class="sec" style="margin-top:16px;">despesas fixas</h2>
     <div id="q2-fixed-list"></div>
     <button class="btn-add" onclick="addFixed('q2')">+ despesa fixa</button>
-    <div class="sec yellow" style="margin-top:16px;">gastos variáveis</div>
+    <h2 class="sec" style="margin-top:16px;">gastos variáveis</h2>
     <div id="q2-var-list"></div>
     <button class="btn-add" onclick="addVar('q2')">+ gasto variável</button>
-    <button class="btn btn-green" onclick="calcBudget('q2')" style="margin-top:16px;background:var(--yellow);color:#000;">→ ANALISAR 2ª QUINZENA</button>
+    <button class="btn btn-green" onclick="calcBudget('q2')" style="margin-top:16px;">→ ANALISAR 2ª QUINZENA</button>
     <div id="res-q2" style="display:none;">
       <hr>
       <div id="q2-status"></div>
@@ -474,13 +517,13 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
         <div style="margin-top:10px;"><div class="prog-wrap"><div class="prog-fill" id="q2-pbar" style="background:var(--yellow)"></div></div>
         <div class="pct-txt"><span>% comprometido</span><span id="q2-pct"></span></div></div>
       </div>
-      <div class="sec yellow">orçamento de liberdade</div>
-      <div class="lib-box" style="border-color:var(--yellow);background:linear-gradient(135deg,#1a1000,#2a1e00);">
-        <span class="lib-val" style="color:var(--yellow);" id="q2-lib"></span><div class="lib-lbl">pode gastar sem culpa</div><div class="lib-sub" id="q2-lib-sub"></div>
+      <h2 class="sec">orçamento de liberdade</h2>
+      <div class="lib-box">
+        <span class="lib-val" id="q2-lib"></span><div class="lib-lbl">pode gastar sem culpa</div><div class="lib-sub" id="q2-lib-sub"></div>
       </div>
-      <div class="sec yellow" style="margin-top:16px;">distribuição</div>
+      <h2 class="sec" style="margin-top:16px;">distribuição</h2>
       <div class="dist-grid" id="q2-dist"></div>
-      <div class="sec yellow" style="margin-top:16px;">recomendações</div>
+      <h2 class="sec" style="margin-top:16px;">recomendações</h2>
       <div id="q2-recs"></div>
     </div>
   </div>
@@ -492,13 +535,13 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 ══════════════════════════════════════════ -->
 <div class="page" id="page-bills">
 <div class="page-inner">
-  <div class="page-header">
-    <div class="page-title">CON<span>TAS</span></div>
-    <div class="page-sub">controle de pagamentos</div>
-  </div>
+  <header class="page-header">
+    <h1 class="page-title">CON<span>TAS</span></h1>
+    <p class="page-sub">controle de pagamentos</p>
+  </header>
 
   <div class="month-selector">
-    <select id="bills-month" onchange="renderBills()"></select>
+    <select id="bills-month" onchange="renderBills()" aria-label="Selecionar mês"></select>
     <button class="btn btn-outline btn-sm" onclick="addBillMonth()" style="margin:0;white-space:nowrap;">+ Mês</button>
   </div>
 
@@ -508,16 +551,16 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
     <div class="bs-card"><div class="bs-lbl">💸 A Pagar</div><div class="bs-val" id="b-topay" style="color:var(--red)">—</div></div>
   </div>
 
-  <div class="sec">contas do mês</div>
+  <h2 class="sec">contas do mês</h2>
   <div id="bills-list"></div>
 
   <!-- ADD BILL -->
   <button class="btn-add" onclick="toggleAddBill()">+ adicionar conta</button>
   <div class="add-bill-form card" id="add-bill-form" style="margin-top:8px;">
-    <div class="field"><label>Nome da conta</label><input class="inp" type="text" id="nb-name" placeholder="Ex: Aluguel, Água, Seguro..."></div>
+    <div class="field"><label for="nb-name">Nome da conta</label><input class="inp" type="text" id="nb-name" placeholder="Ex: Aluguel, Água, Seguro..."></div>
     <div class="row2">
-      <div class="field"><label>Valor (R$)</label><input class="inp" type="number" id="nb-val" step="0.01" placeholder="0,00"></div>
-      <div class="field"><label>Categoria</label>
+      <div class="field"><label for="nb-val">Valor (R$)</label><input class="inp" type="text" inputmode="decimal" id="nb-val" step="0.01" placeholder="0,00"></div>
+      <div class="field"><label for="nb-cat">Categoria</label>
         <select class="inp" id="nb-cat">
           <option value="pix">💙 PIX</option>
           <option value="fixo">🟡 Fixo</option>
@@ -526,7 +569,7 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
         </select>
       </div>
     </div>
-    <div class="field"><label>Observação (opcional)</label><input class="inp" type="text" id="nb-obs" placeholder="Ex: Pagar até dia 10, chave PIX: ..."></div>
+    <div class="field"><label for="nb-obs">Observação (opcional)</label><input class="inp" type="text" id="nb-obs" placeholder="Ex: Pagar até dia 10, chave PIX: ..."></div>
     <button class="btn btn-green" onclick="addBill()" style="margin-top:4px;">✓ ADICIONAR CONTA</button>
   </div>
 </div>
@@ -537,29 +580,29 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 ══════════════════════════════════════════ -->
 <div class="page" id="page-invest">
 <div class="page-inner">
-  <div class="page-header">
-    <div class="page-title">INVESTI<span>MENTOS</span></div>
-    <div class="page-sub">fiis e projeções</div>
-  </div>
+  <header class="page-header">
+    <h1 class="page-title">INVESTI<span>MENTOS</span></h1>
+    <p class="page-sub">fiis e projeções</p>
+  </header>
 
-  <div class="sec">carteira de fiis</div>
+  <h2 class="sec">carteira de fiis</h2>
   <div id="fii-list"></div>
   <button class="btn-add" onclick="addFII()">+ adicionar FII</button>
 
-  <div class="sec" style="margin-top:16px;">aporte mensal</div>
+  <h2 class="sec" style="margin-top:16px;">aporte mensal</h2>
   <div class="card">
-    <div class="field" style="margin:0"><label>Quanto pretende investir este mês (R$)</label>
-      <input class="inp" type="number" id="aporte-val" value="0" step="0.01" oninput="calcFII()">
+    <div class="field" style="margin:0"><label for="aporte-val">Quanto pretende investir este mês (R$)</label>
+      <input class="inp" type="text" inputmode="decimal" id="aporte-val" value="0" step="0.01" oninput="calcFII()">
     </div>
   </div>
 
-  <div class="sec" style="margin-top:8px;">projeção de dividendos</div>
+  <h2 class="sec" style="margin-top:8px;">projeção de dividendos</h2>
   <div class="card" id="proj-table"></div>
 
-  <div class="sec" style="margin-top:16px;">meta de renda passiva</div>
+  <h2 class="sec" style="margin-top:16px;">meta de renda passiva</h2>
   <div class="card">
-    <div class="field" style="margin-bottom:10px;"><label>Meta de dividendo mensal (R$)</label>
-      <input class="inp" type="number" id="meta-div" value="0" step="10" oninput="calcFII()">
+    <div class="field" style="margin-bottom:10px;"><label for="meta-div">Meta de dividendo mensal (R$)</label>
+      <input class="inp" type="text" inputmode="decimal" id="meta-div" value="0" step="10" oninput="calcFII()">
     </div>
     <div id="meta-result" style="font-size:12px;color:var(--text-dim);line-height:1.8;"></div>
   </div>
@@ -571,17 +614,17 @@ hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 ══════════════════════════════════════════ -->
 <div class="page" id="page-history">
 <div class="page-inner">
-  <div class="page-header">
-    <div class="page-title">HISTÓ<span>RICO</span></div>
-    <div class="page-sub">todos os meses registrados</div>
-  </div>
+  <header class="page-header">
+    <h1 class="page-title">HISTÓ<span>RICO</span></h1>
+    <p class="page-sub">todos os meses registrados</p>
+  </header>
 
-  <div class="sec">registros mensais</div>
+  <h2 class="sec">registros mensais</h2>
   <div id="history-list"></div>
   <button class="btn btn-outline" onclick="saveSnapshot()" style="margin-top:8px;">📸 SALVAR SNAPSHOT DO MÊS ATUAL</button>
   <button class="btn btn-outline" onclick="exportPDF()" style="margin-top:8px;border-color:var(--text-dim);color:var(--text-dim);">⬇ EXPORTAR HISTÓRICO PDF</button>
 
-  <div class="sec" style="margin-top:24px;color:var(--red);">zona de perigo</div>
+  <h2 class="sec" style="margin-top:24px;color:var(--red);">zona de perigo</h2>
   <button class="btn btn-outline" onclick="resetAllData()" style="margin-top:4px;border-color:var(--red);color:var(--red);">🗑 APAGAR TODOS OS DADOS E RECOMEÇAR</button>
 </div>
 </div>
@@ -657,6 +700,7 @@ function defState(){
     },
     fiis:[],
     history:[],
+    modo:'mensal',
   };
 }
 
@@ -668,6 +712,11 @@ function save(){ try{localStorage.setItem(SK,JSON.stringify(S));}catch(e){} }
 // ══════════════════════════════════════════════
 const fmt=v=>'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid=()=>'_'+Math.random().toString(36).slice(2,8);
+// Aceita vírgula e ponto como separador decimal (teclados PT-BR e internacionais)
+const parseVal=v=>parseFloat(String(v).replace(',','.'))||0;
+const parseIntVal=v=>parseInt(String(v).replace(',','.'))||0;
+function debounce(fn,ms=300){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
+const debouncedUpdateDash=debounce(updateDash,250);
 function toast(msg,color='var(--green)'){
   const t=document.createElement('div');
   t.className='toast fade-up';
@@ -678,7 +727,51 @@ function toast(msg,color='var(--green)'){
   setTimeout(()=>t.remove(),3000);
 }
 const sumActive=d=>d.reduce((s,x)=>s+(x.total-x.pagas>0?x.parcela:0),0);
-const sumList=a=>a.reduce((s,e)=>s+(parseFloat(e.val)||0),0);
+const sumList=a=>a.reduce((s,e)=>s+(parseVal(e.val)),0);
+
+// ══════════════════════════════════════════════
+//  MODO MENSAL / QUINZENAL
+// ══════════════════════════════════════════════
+function setMode(m){
+  S.modo=m; save(); applyMode();
+  toast(m==='mensal'?'Modo Mensal ativado 📅':'Modo Quinzenal ativado 💙💛');
+}
+function applyMode(){
+  const q=S.modo==='quinzenal';
+
+  // Toggle visual
+  const tm=document.getElementById('toggle-mensal');
+  const tq=document.getElementById('toggle-quinzenal');
+  if(tm&&tq){
+    tm.className='toggle-opt'+(q?'':' active-m');
+    tq.className='toggle-opt'+(q?' active-q':'');
+  }
+
+  // Abas de orçamento: mostra/esconde Q1 e Q2
+  const tabQ1=document.getElementById('btab-q1');
+  const tabQ2=document.getElementById('btab-q2');
+  if(tabQ1) tabQ1.style.display=q?'':'none';
+  if(tabQ2) tabQ2.style.display=q?'':'none';
+
+  // Subtítulo
+  const sub=document.getElementById('budget-sub');
+  if(sub) sub.textContent=q?'mensal e quinzenal':'visão mensal';
+
+  // Salário: no modo mensal usa 2 parcelas; no quinzenal mostra campo único
+  const sal1wrap=document.getElementById('m-sal1-wrap');
+  const sal2wrap=document.getElementById('m-sal2-wrap');
+  if(sal1wrap) sal1wrap.style.display='';
+  if(sal2wrap) sal2wrap.style.display=q?'':'none';
+
+  // Label do campo de salário
+  const lbl1=document.getElementById('m-sal1-lbl');
+  if(lbl1) lbl1.textContent=q?'1ª Parcela (R$)':'Salário Líquido (R$)';
+
+  // Se estava na aba q1 ou q2 e voltou pro mensal, força aba mensal
+  if(!q && (budgetTab==='q1'||budgetTab==='q2')) setBudgetTab('m');
+
+  updateDash();
+}
 
 // ══════════════════════════════════════════════
 //  NAVIGATION
@@ -734,18 +827,18 @@ function renderDebts(scope){
     const div=document.createElement('div');div.className='debt-block';
     div.innerHTML=`
       <div class="debt-top">
-        <input class="debt-name-inp" type="text" value="${d.name}" oninput="S.budget['${scope}'].debts[${i}].name=this.value;save();">
+        <input class="debt-name-inp" type="text" value="${d.name}" onchange="S.budget['${scope}'].debts[${i}].name=this.value;save();">
         <button class="btn-del-sm" onclick="delDebt('${scope}',${i})">×</button>
       </div>
       <div class="debt-3">
-        <div><div class="dinp-lbl">Parcela R$</div><input class="dinp" type="number" value="${d.parcela}" step="0.01" oninput="S.budget['${scope}'].debts[${i}].parcela=parseFloat(this.value)||0;save();renderDebts('${scope}');"></div>
-        <div><div class="dinp-lbl">Total</div><input class="dinp" type="number" value="${d.total}" oninput="S.budget['${scope}'].debts[${i}].total=parseInt(this.value)||1;save();renderDebts('${scope}');"></div>
-        <div><div class="dinp-lbl">Pagas</div><input class="dinp" type="number" value="${d.pagas}" oninput="S.budget['${scope}'].debts[${i}].pagas=parseInt(this.value)||0;save();renderDebts('${scope}');"></div>
+        <div><div class="dinp-lbl">Parcela R$</div><input class="dinp" type="text" inputmode="decimal" value="${d.parcela}" onchange="S.budget['${scope}'].debts[${i}].parcela=parseVal(this.value);save();updateDebtCard(this,'${scope}',${i});"></div>
+        <div><div class="dinp-lbl">Total</div><input class="dinp" type="text" inputmode="numeric" value="${d.total}" onchange="S.budget['${scope}'].debts[${i}].total=parseIntVal(this.value)||1;save();updateDebtCard(this,'${scope}',${i});"></div>
+        <div><div class="dinp-lbl">Pagas</div><input class="dinp" type="text" inputmode="numeric" value="${d.pagas}" onchange="S.budget['${scope}'].debts[${i}].pagas=parseIntVal(this.value);save();updateDebtCard(this,'${scope}',${i});"></div>
       </div>
-      <div style="margin-bottom:10px;"><div class="dinp-lbl">Término previsto</div><input class="dinp" style="width:100%;" type="text" value="${d.fim}" placeholder="Jun/2027" oninput="S.budget['${scope}'].debts[${i}].fim=this.value;save();"></div>
-      <div class="prog-wrap"><div class="prog-fill" style="background:${done?'var(--green)':d.cor};width:${pct}%"></div></div>
+      <div style="margin-bottom:10px;"><div class="dinp-lbl">Término previsto</div><input class="dinp" style="width:100%;" type="text" value="${d.fim}" placeholder="Jun/2027" onchange="S.budget['${scope}'].debts[${i}].fim=this.value;save();"></div>
+      <div class="prog-wrap"><div class="prog-fill debt-prog" style="background:${done?'var(--green)':d.cor};width:${pct}%"></div></div>
       <div class="debt-foot">
-        <div class="debt-foot-info">${done?'✓ Quitada!':`${d.pagas}/${d.total} · ${rest}x · ${fmt(rest*d.parcela)}`}</div>
+        <div class="debt-foot-info debt-info">${done?'✓ Quitada!':`${d.pagas}/${d.total} · ${rest}x · ${fmt(rest*d.parcela)}`}</div>
         <button class="btn-pago-d" onclick="payDebt('${scope}',${i})" ${done?'disabled':''}>${done?'✓ Quitada':'✓ Paguei'}</button>
       </div>`;
     el.appendChild(div);
@@ -761,6 +854,15 @@ function addDebt(scope){
   S.budget[scope].debts.push({id:uid(),name:'Nova dívida',parcela:0,total:12,pagas:0,cor:'#ff5252',fim:'???'});
   save();renderDebts(scope);
 }
+function updateDebtCard(el,scope,i){
+  const d=S.budget[scope].debts[i];if(!d)return;
+  const card=el.closest('.debt-block');if(!card)return;
+  const rest=d.total-d.pagas,pct=Math.min(Math.round(d.pagas/d.total*100),100),done=rest<=0;
+  const bar=card.querySelector('.debt-prog');
+  if(bar){bar.style.width=pct+'%';bar.style.background=done?'var(--green)':d.cor;}
+  const info=card.querySelector('.debt-info');
+  if(info) info.textContent=done?'✓ Quitada!':`${d.pagas}/${d.total} · ${rest}x · ${fmt(rest*d.parcela)}`;
+}
 
 // ══════════════════════════════════════════════
 //  RENDER EXPENSES
@@ -773,7 +875,7 @@ function renderExp(scope,type){
     const div=document.createElement('div');div.className='exp-row';
     div.innerHTML=`
       <input class="exp-name" type="text" value="${e.name}" placeholder="Nome" oninput="S.budget['${scope}']['${type}'][${i}].name=this.value;save();">
-      <input class="exp-val" type="number" value="${e.val}" step="0.01" oninput="S.budget['${scope}']['${type}'][${i}].val=parseFloat(this.value)||0;save();">
+      <input class="exp-val" type="text" inputmode="decimal" value="${e.val}" oninput="S.budget['${scope}']['${type}'][${i}].val=parseVal(this.value);save();">
       <button class="exp-del" onclick="delExp('${scope}','${type}',${i})">×</button>`;
     el.appendChild(div);
   });
@@ -818,8 +920,9 @@ function debtProgHTML(debts){
 
 function calcBudget(scope){
   const b=S.budget[scope];
-  const sal=scope==='m'?(parseFloat(document.getElementById('m-sal1').value)||0)+(parseFloat(document.getElementById('m-sal2').value)||0)
-    :(parseFloat(document.getElementById(scope+'-sal').value)||0);
+  const sal=scope==='m'
+    ?(parseVal(document.getElementById('m-sal1').value)||0)+(S.modo==='quinzenal'?(parseVal(document.getElementById('m-sal2').value)||0):0)
+    :(parseVal(document.getElementById(scope+'-sal').value)||0);
   const debtT=sumActive(b.debts),fixT=sumList(b.fixed),varT=sumList(b.vars);
   const gastoT=debtT+fixT+varT,saldo=sal-gastoT;
 
@@ -930,7 +1033,7 @@ function renderBills(){
         </div>
         ${bill.obs?`<div class="bill-meta">${bill.obs}</div>`:''}
       </div>
-      <input class="bill-val-inp" type="number" value="${bill.val}" step="0.01" oninput="S.bills.months['${mKey}'].items[${i}].val=parseFloat(this.value)||0;save();updateBillsSummary('${mKey}');">
+      <input class="bill-val-inp" type="text" inputmode="decimal" value="${bill.val}" oninput="S.bills.months['${mKey}'].items[${i}].val=parseVal(this.value);save();updateBillsSummary('${mKey}');">
       <button class="btn-pago ${bill.paid?'done':'pending'}" onclick="toggleBillPaid('${mKey}',${i})">
         ${bill.paid?'✓ PAGO':'PAGAR'}
       </button>
@@ -962,7 +1065,7 @@ function toggleAddBill(){
 }
 function addBill(){
   const name=document.getElementById('nb-name').value.trim();
-  const val=parseFloat(document.getElementById('nb-val').value)||0;
+  const val=parseVal(document.getElementById('nb-val').value)||0;
   const cat=document.getElementById('nb-cat').value;
   const obs=document.getElementById('nb-obs').value.trim();
   const pix=cat==='pix';
@@ -993,15 +1096,15 @@ function renderFIIs(){
     const div=document.createElement('div');div.className='card';
     div.innerHTML=`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <input class="debt-name-inp" type="text" value="${f.ticker}" style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:${f.cor}" oninput="S.fiis[${i}].ticker=this.value;save();">
+        <input class="debt-name-inp" type="text" value="${f.ticker}" style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:${f.cor}" onchange="S.fiis[${i}].ticker=this.value;save();">
         <button class="btn-del-sm" onclick="S.fiis.splice(${i},1);save();renderFIIs();calcFII();">×</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
-        <div><div class="dinp-lbl">Cotas</div><input class="dinp" type="number" value="${f.cotas}" oninput="S.fiis[${i}].cotas=parseFloat(this.value)||0;save();renderFIIs();calcFII();"></div>
-        <div><div class="dinp-lbl">Preço cota (R$)</div><input class="dinp" type="number" step="0.01" value="${f.preco}" oninput="S.fiis[${i}].preco=parseFloat(this.value)||0;save();renderFIIs();calcFII();"></div>
-        <div><div class="dinp-lbl">Dividendo/cota (R$)</div><input class="dinp" type="number" step="0.001" value="${f.dividendo}" oninput="S.fiis[${i}].dividendo=parseFloat(this.value)||0;save();renderFIIs();calcFII();"></div>
+      <div class="debt-3">
+        <div><div class="dinp-lbl">Cotas</div><input class="dinp" type="text" inputmode="numeric" value="${f.cotas}" onchange="S.fiis[${i}].cotas=parseVal(this.value);save();calcFII();this.closest('.card').querySelector('.fii-totals').innerHTML=fiiTotalsHTML(${i});"></div>
+        <div><div class="dinp-lbl">Preço cota (R$)</div><input class="dinp" type="text" inputmode="decimal" value="${f.preco}" onchange="S.fiis[${i}].preco=parseVal(this.value);save();calcFII();this.closest('.card').querySelector('.fii-totals').innerHTML=fiiTotalsHTML(${i});"></div>
+        <div><div class="dinp-lbl">Dividendo/cota (R$)</div><input class="dinp" type="text" inputmode="decimal" value="${f.dividendo}" onchange="S.fiis[${i}].dividendo=parseVal(this.value);save();calcFII();this.closest('.card').querySelector('.fii-totals').innerHTML=fiiTotalsHTML(${i});"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;padding:8px;background:var(--bg);border-radius:2px;">
+      <div class="fii-totals" style="display:flex;justify-content:space-between;font-size:11px;padding:8px;background:var(--bg);border-radius:2px;">
         <span>📦 Patrimônio: <strong style="color:${f.cor}">${fmt(pat)}</strong></span>
         <span>💰 Dividendo: <strong style="color:${f.cor}">${fmt(divM)}/mês</strong></span>
       </div>`;
@@ -1013,6 +1116,11 @@ function addFII(){
   const cor=cores[S.fiis.length%cores.length];
   S.fiis.push({id:uid(),ticker:'NOVO11',cotas:0,preco:0,dividendo:0,cor});
   save();renderFIIs();calcFII();
+}
+function fiiTotalsHTML(i){
+  const f=S.fiis[i];if(!f)return'';
+  const pat=f.cotas*f.preco,divM=f.cotas*f.dividendo;
+  return`<span>📦 Patrimônio: <strong style="color:${f.cor}">${fmt(pat)}</strong></span><span>💰 Dividendo: <strong style="color:${f.cor}">${fmt(divM)}/mês</strong></span>`;
 }
 function calcFII(){
   // Totais reais da carteira
@@ -1027,8 +1135,8 @@ function calcFII(){
   if(dhp) dhp.textContent=totalPat>0?fmt(totalPat):'—';
   if(dhd) dhd.textContent=totalDiv>0?fmt(totalDiv)+'/mês':'—';
 
-  const aporte=parseFloat(document.getElementById('aporte-val')?.value)||0;
-  const meta=parseFloat(document.getElementById('meta-div')?.value)||0;
+  const aporte=parseVal(document.getElementById('aporte-val')?.value)||0;
+  const meta=parseVal(document.getElementById('meta-div')?.value)||0;
 
   // ── Projeção: simula mês a mês reinvestindo aporte + dividendos ──
   const proj=document.getElementById('proj-table');
@@ -1088,7 +1196,7 @@ function calcFII(){
 // ══════════════════════════════════════════════
 function saveSnapshot(){
   const b=S.budget.m;
-  const sal=(parseFloat(document.getElementById('m-sal1')?.value)||0)+(parseFloat(document.getElementById('m-sal2')?.value)||0);
+  const sal=(parseVal(document.getElementById('m-sal1')?.value)||0)+(parseVal(document.getElementById('m-sal2')?.value)||0);
   const debtT=sumActive(b.debts),fixT=sumList(b.fixed),varT=sumList(b.vars);
   const gastoT=debtT+fixT+varT,saldo=sal-gastoT;
   const mKey=getCurrentMonthKey();
@@ -1153,7 +1261,12 @@ function delSnap(i){S.history.splice(i,1);save();renderHistory();}
 // ══════════════════════════════════════════════
 function updateDash(){
   const b=S.budget.m;
-  const sal=(parseFloat(document.getElementById('m-sal1')?.value)||0)+(parseFloat(document.getElementById('m-sal2')?.value)||0);
+  const q=S.modo==='quinzenal';
+  // No modo mensal: sal1 é o salário único (sal2 zerado/oculto)
+  // No modo quinzenal: sal1 + sal2 compõem o total mensal
+  const sal1=parseVal(document.getElementById('m-sal1')?.value)||0;
+  const sal2=q?(parseVal(document.getElementById('m-sal2')?.value)||0):0;
+  const sal=sal1+sal2;
   const debtT=sumActive(b.debts),fixT=sumList(b.fixed),varT=sumList(b.vars);
   const gastoT=debtT+fixT+varT,saldo=sal-gastoT;
   const lib=saldo>0?saldo*.3:0;
@@ -1219,10 +1332,10 @@ function populateEditModal(){
     // Salaries
     html+=`<div class="msec-lbl">💰 Salário</div>`;
     if(scope==='m'){
-      html+=`<div class="medit-row"><input class="me-name" type="text" value="1ª Parcela" readonly style="color:var(--text-dim)"><input class="me-val" type="number" value="${document.getElementById('m-sal1')?.value||0}" step="0.01" oninput="document.getElementById('m-sal1').value=this.value;save();"></div>`;
-      html+=`<div class="medit-row"><input class="me-name" type="text" value="2ª Parcela" readonly style="color:var(--text-dim)"><input class="me-val" type="number" value="${document.getElementById('m-sal2')?.value||0}" step="0.01" oninput="document.getElementById('m-sal2').value=this.value;save();"></div>`;
+      html+=`<div class="medit-row"><input class="me-name" type="text" value="1ª Parcela" readonly style="color:var(--text-dim)"><input class="me-val" type="text" inputmode="decimal" value="${document.getElementById('m-sal1')?.value||0}" step="0.01" oninput="document.getElementById('m-sal1').value=this.value;save();"></div>`;
+      html+=`<div class="medit-row"><input class="me-name" type="text" value="2ª Parcela" readonly style="color:var(--text-dim)"><input class="me-val" type="text" inputmode="decimal" value="${document.getElementById('m-sal2')?.value||0}" step="0.01" oninput="document.getElementById('m-sal2').value=this.value;save();"></div>`;
     } else {
-      html+=`<div class="medit-row"><input class="me-name" type="text" value="Valor líquido" readonly style="color:var(--text-dim)"><input class="me-val" type="number" value="${document.getElementById(scope+'-sal')?.value||0}" step="0.01" oninput="document.getElementById('${scope}-sal').value=this.value;save();"></div>`;
+      html+=`<div class="medit-row"><input class="me-name" type="text" value="Valor líquido" readonly style="color:var(--text-dim)"><input class="me-val" type="text" inputmode="decimal" value="${document.getElementById(scope+'-sal')?.value||0}" step="0.01" oninput="document.getElementById('${scope}-sal').value=this.value;save();"></div>`;
     }
     // Debts
     html+=`<div class="msec-lbl">💳 Dívidas</div>`;
@@ -1230,20 +1343,20 @@ function populateEditModal(){
       const rest=d.total-d.pagas;
       html+=`<div class="medit-row debt-r">
         <input class="me-name" type="text" value="${d.name}" oninput="S.budget['${scope}'].debts[${i}].name=this.value;save();">
-        <input class="me-val" type="number" value="${d.parcela}" step="0.01" title="Parcela" oninput="S.budget['${scope}'].debts[${i}].parcela=parseFloat(this.value)||0;save();renderDebts('${scope}');">
-        <input class="me-val" type="number" value="${d.total}" title="Total" oninput="S.budget['${scope}'].debts[${i}].total=parseInt(this.value)||1;save();renderDebts('${scope}');">
-        <input class="me-val" type="number" value="${d.pagas}" title="Pagas" style="${rest<=0?'color:var(--green)':''}" oninput="S.budget['${scope}'].debts[${i}].pagas=parseInt(this.value)||0;save();renderDebts('${scope}');">
+        <input class="me-val" type="text" inputmode="decimal" value="${d.parcela}" title="Parcela" onchange="S.budget['${scope}'].debts[${i}].parcela=parseVal(this.value);save();">
+        <input class="me-val" type="text" inputmode="numeric" value="${d.total}" title="Total" onchange="S.budget['${scope}'].debts[${i}].total=parseIntVal(this.value)||1;save();">
+        <input class="me-val" type="text" inputmode="numeric" value="${d.pagas}" title="Pagas" style="${rest<=0?'color:var(--green)':''}" onchange="S.budget['${scope}'].debts[${i}].pagas=parseIntVal(this.value);save();">
       </div>`;
     });
     // Fixed
     html+=`<div class="msec-lbl">📌 Despesas Fixas</div>`;
     b.fixed.forEach((e,i)=>{
-      html+=`<div class="medit-row"><input class="me-name" type="text" value="${e.name}" oninput="S.budget['${scope}'].fixed[${i}].name=this.value;save();renderExp('${scope}','fixed');"><input class="me-val" type="number" value="${e.val}" step="0.01" oninput="S.budget['${scope}'].fixed[${i}].val=parseFloat(this.value)||0;save();renderExp('${scope}','fixed');"></div>`;
+      html+=`<div class="medit-row"><input class="me-name" type="text" value="${e.name}" onchange="S.budget['${scope}'].fixed[${i}].name=this.value;save();"><input class="me-val" type="text" inputmode="decimal" value="${e.val}" onchange="S.budget['${scope}'].fixed[${i}].val=parseVal(this.value);save();"></div>`;
     });
     // Vars
     html+=`<div class="msec-lbl">🔄 Gastos Variáveis</div>`;
     b.vars.forEach((e,i)=>{
-      html+=`<div class="medit-row"><input class="me-name" type="text" value="${e.name}" oninput="S.budget['${scope}'].vars[${i}].name=this.value;save();renderExp('${scope}','vars');"><input class="me-val" type="number" value="${e.val}" step="0.01" oninput="S.budget['${scope}'].vars[${i}].val=parseFloat(this.value)||0;save();renderExp('${scope}','vars');"></div>`;
+      html+=`<div class="medit-row"><input class="me-name" type="text" value="${e.name}" onchange="S.budget['${scope}'].vars[${i}].name=this.value;save();"><input class="me-val" type="text" inputmode="decimal" value="${e.val}" onchange="S.budget['${scope}'].vars[${i}].val=parseVal(this.value);save();"></div>`;
     });
     sec.innerHTML=html;
   });
@@ -1308,6 +1421,9 @@ function init(){
   // FIIs
   renderFIIs();
   calcFII();
+
+  // Aplicar modo salvo (mensal/quinzenal)
+  applyMode();
 
   // Dashboard
   updateDash();
